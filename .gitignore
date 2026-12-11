@@ -1,0 +1,14 @@
+/vendor/
+/build/
+/out/
+/Bank/*
+!/Bank/manifest.json
+/.vs/
+*.user
+*.sqlite*
+*.db
+*.flp
+*.exe
+*.zip
+.env
+.env.*

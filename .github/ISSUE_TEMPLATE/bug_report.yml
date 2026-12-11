@@ -1,0 +1,23 @@
+name: Bug report
+description: Report a reproducible problem in Loop Meridian.
+title: "[Bug] "
+body:
+  - type: input
+    id: versions
+    attributes:
+      label: Loop Meridian, Windows, and FL Studio versions
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      placeholder: Include the screen, playback mode, and relevant BPM, key, or meter.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true

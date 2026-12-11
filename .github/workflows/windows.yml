@@ -1,0 +1,25 @@
+name: Windows build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned dependencies
+        shell: pwsh
+        run: ./tools/dependencies.ps1
+      - name: Configure
+        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64
+      - name: Build application, bridge, and regression runner
+        run: cmake --build build --config Release --target VTaktDesktop VTakt_VST3 vtakt_checks --parallel
+      - name: Test library and MIDI import
+        run: ctest --test-dir build -C Release -R vtakt_sample_import --output-on-failure

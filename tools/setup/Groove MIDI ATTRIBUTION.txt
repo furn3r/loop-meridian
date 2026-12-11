@@ -1,0 +1,12 @@
+Groove MIDI Dataset, made available by Google LLC and the Magenta team.
+https://magenta.withgoogle.com/datasets/groove
+
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+This distribution contains MIDI files from groove-v1.0.0-midionly.zip.
+Files were renamed and grouped by genre. MIDI event data was not modified.
+See Source files.csv for the original paths.
+
+Jon Gillick, Adam Roberts, Jesse Engel, Douglas Eck, and David Bamman.
+Learning to Groove with Inverse Sequence Transformations. ICML, 2019.
