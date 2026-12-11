@@ -17,9 +17,17 @@ jobs:
       - name: Fetch pinned dependencies
         shell: pwsh
         run: ./tools/dependencies.ps1
-      - name: Configure
-        run: cmake -S . -B build -G "Visual Studio 17 2022" -A x64
-      - name: Build application, bridge, and regression runner
-        run: cmake --build build --config Release --target VTaktDesktop VTakt_VST3 vtakt_checks --parallel
+      - name: Configure and build with MSVC and Ninja
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vs = & $vswhere -latest -products '*' -version '[17.0,18.0)' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (!$vs) { throw 'Visual Studio 2022 C++ tools were not found.' }
+          Import-Module "$vs\Common7\Tools\Microsoft.VisualStudio.DevShell.dll"
+          Enter-VsDevShell -VsInstallPath $vs -SkipAutomaticLocation -DevCmdArguments '-arch=x64 -host_arch=x64'
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cmake --build build --target VTaktDesktop VTakt_VST3 vtakt_checks --parallel 4
+          exit $LASTEXITCODE
       - name: Test library and MIDI import
-        run: ctest --test-dir build -C Release -R vtakt_sample_import --output-on-failure
+        run: ctest --test-dir build -R vtakt_sample_import --output-on-failure
