@@ -13,7 +13,7 @@
 
 ![Loop Meridian Project Match in English](docs/media/project-match.png)
 
-Loop Meridian is a Windows desktop companion for producers who want to hear a loop against their arrangement before bringing it into FL Studio. The VST3 bridge captures a passage from your mixer, sends the project tempo to the browser, and plays auditions through the mixer at the current position in the song.
+Import your own sample packs and MIDI folders, then audition them against your arrangement before bringing them into FL Studio. The VST3 bridge captures a passage from your mixer, sends the project tempo to the browser, and plays auditions through the mixer at the current position in the song.
 
 ## What you can do
 
