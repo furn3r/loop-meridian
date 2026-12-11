@@ -2,7 +2,7 @@
   <img src="assets/LoopMeridianIcon.png" alt="Loop Meridian logo" width="104">
   <h1>Loop Meridian</h1>
   <p><strong>Find samples in the context of your FL Studio project.</strong></p>
-  <p>Windows sample browser · VST3 bridge · Audio and MIDI</p>
+  <p>Free, open-source Splice alternative for FL Studio · Windows x64</p>
   <p>
     <a href="https://github.com/furn3r/loop-meridian/releases/latest"><strong>Download for Windows</strong></a> ·
     <a href="docs/GETTING_STARTED.md">Getting started</a> ·
